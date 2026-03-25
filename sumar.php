@@ -1,22 +1,27 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
-function main() : void {
-    linea(36);
-    echo centrar(strtoupper("jeloudah"), 36) . "\n";
-    linea(36);
+require_once 'Utilidades/utilidades.php';
+
+use Utilidades\Utilidades as Util;
+
+function main(): void
+{
+    Util::encabezado('sumar numeros', 36);
+    $numero1 = Util::leerNumeroEntero('Ingresa primer numero');
+    $numero2 = Util::leerNumeroEntero('Ingresa segundo numero');
+    $numero3 = Util::leerNumeroEntero('Ingresa tercer numero');
+    $numero4 = Util::leerNumeroEntero('Ingresa cuarto numero');
+    $suma = calcularSuma($numero1, $numero2, $numero3, $numero4);
+    //echo 'La suma es ' . $suma . "\n";
+    Util::linea(36);
+    echo "La suma es $suma \n";
+    Util::linea(36);
 }
 
-function centrar(string $texto, int $largo) : string {
-    $relleno = intval(($largo - strlen($texto)) / 2);
-    $textoCentrado = str_repeat(" ", $relleno) . $texto;
-    return $textoCentrado;
+function calcularSuma(int ...$numeros) : int {
+    return array_sum($numeros);
 }
-
-function linea(int $largo) : void {
-    echo str_repeat("═", $largo) . "\n";
-}
-
 
 main();

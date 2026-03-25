@@ -1,4 +1,3 @@
-Wampserver = server para backend e instala php
 
 extension para php
 
